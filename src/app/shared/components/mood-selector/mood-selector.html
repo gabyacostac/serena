@@ -1,0 +1,11 @@
+<p-selectButton
+  [options]="Moods"
+  [(ngModel)]="moodSelected"
+  optionValue="id"
+  class="flex gap-2"
+  [pt]="moodSelectorStyle"
+>
+  <ng-template #item let-item>
+    <i [class]="iconClass(item)"></i>
+  </ng-template>
+</p-selectButton>

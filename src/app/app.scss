@@ -1,0 +1,23 @@
+:host {
+  --p-togglebutton-content-checked-background: #ace3d2;
+  --p-togglebutton-background: #fafafa;
+  --p-togglebutton-checked-background: #fafafa;
+  --p-togglebutton-padding: 0;
+  --p-selectbutton-border-radius: 40px;
+  --p-togglebutton-content-border-radius: 40px;
+  --font-sans: Figtree;
+}
+
+:host ::ng-deep .p-selectbutton .p-togglebutton {
+  border-width: 0 !important;
+  border-radius: 40px;
+}
+
+:host ::ng-deep .p-togglebutton-label {
+  padding: 6px;
+}
+
+:host ::ng-deep .p-breadcrumb {
+  padding-block: 0px;
+  padding-inline: 1rem;
+}

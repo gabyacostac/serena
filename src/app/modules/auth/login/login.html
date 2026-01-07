@@ -1,0 +1,71 @@
+<div class="flex gap-4 h-full justify-center mx-auto my-auto items-center text-teal-900">
+  <div
+    class="flex flex-col lg:flex-row justify-center bg-zinc-100 p-2 gap-4 lg:gap-0 rounded-2xl mb-16 lg:mx-16"
+  >
+    <img
+      src="images/portada_auth.webp"
+      alt="Auth Illustration"
+      class="w-full lg:w-1/2 h-80 lg:h-120 rounded-xl object-cover bg-white"
+    />
+
+    <div class="flex flex-col gap-4 justify-center items-center lg:mx-4 lg:items-start w-full m-auto p-4">
+      <h1 class="text-4xl font-mackinak tracking-tightest">¡Bienvenidx!</h1>
+      <p class="tracking-tight text-center lg:text-start mb-4">Inicia sesión o crea una cuenta para empezar tu sesión de hoy.</p>
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="signInWithEmail()"
+        class="flex flex-col gap-4 w-full"
+      >
+        <div>
+          <input fluid pInputText type="email" formControlName="email" placeholder="Email" />
+          @if (email?.invalid && email?.touched) {
+            @if (email?.hasError('required')) {
+              <p-message severity="error" variant="simple" size="small"
+                >El email es obligatorio</p-message
+              >
+            }
+            @if (email?.hasError('email')) {
+              <p-message severity="error" variant="simple" size="small"
+                >El email no es válido</p-message
+              >
+            }
+          }
+        </div>
+        <div>
+          <input
+            fluid
+            pInputText
+            type="password"
+            formControlName="password"
+            placeholder="Contraseña"
+          />
+          @if (password?.invalid && password?.touched) {
+            <p-message severity="error" variant="simple" size="small"
+              >La contraseña es obligatoria</p-message
+            >
+          }
+        </div>
+        <div class="flex gap-4 justify-center lg:justify-start">
+          <p-button
+            type="submit"
+            label="Iniciar sesión"
+            [disabled]="loginForm.invalid"
+            [rounded]="true"
+            [size]="'small'"
+            class="whitespace-nowrap"
+          />
+          <p-button
+            type="button"
+            label="Crear cuenta"
+            [outlined]="true"
+            (click)="navigateToSignup()"
+            [rounded]="true"
+            [size]="'small'"
+            class="whitespace-nowrap"
+          />
+        </div>
+      </form>
+      <div class="flex flex-col gap-4 justify-center items-start m-auto"></div>
+    </div>
+  </div>
+</div>

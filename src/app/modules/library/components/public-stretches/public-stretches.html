@@ -1,0 +1,9 @@
+<section class="h-full overflow-hidden">
+  <app-filters
+    [filterOptions]="categoryOptions()"
+    [selectedFilterIds]="selectedCategoryIds()"
+    (selectedTagIdsChange)="selectedCategoryIds.set($event)"
+  />
+
+  <app-stretches-list [stretches]="filteredPublicStretches()" [isLoading]="isLoading()" />
+</section>

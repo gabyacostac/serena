@@ -1,0 +1,28 @@
+<div class="flex flex-col w-full h-full justify-stretch">
+  @let _user = user();
+  <header class="flex flex-col justify-center h-1/3 font-mackinak">
+    <img class="h-16 md:h-20 lg:h-24 p-4" src="images/logo.svg" alt="logo" />
+    @if (_user) {
+      <h1 class="text-center text-5xl md:text-6xl mb-2 tracking-tightest">
+        Hola, <span class="text-teal-700">{{ _user.user_metadata['displayName'] }}</span>
+      </h1>
+    } @else {
+      <h1 class="text-center text-5xl md:text-6xl mb-2 tracking-tightest">Hola</h1>
+    }
+    <p class="text-center text-md md:text-xl tracking-tight">Empieza tu momento de <i>pausa</i></p>
+  </header>
+
+  <section class="grid grid-cols-2 gap-4 h-2/3">
+    @for (homeAction of homeActions; track $index) {
+      <div
+        class="flex flex-col gap-4 justify-between text-xl p-4 rounded-xl {{
+          homeAction.bgColor
+        }} cursor-pointer"
+        [routerLink]="homeAction.routerLink"
+      >
+        <span class="{{ homeAction.icon }} {{ homeAction.textColor }}"></span>
+        <span class="{{ homeAction.textColor }}" class="pr-2">{{ homeAction.label }}</span>
+      </div>
+    }
+  </section>
+</div>

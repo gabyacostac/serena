@@ -1,0 +1,24 @@
+@import url('https://use.typekit.net/klj8opm.css');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+
+@import 'tailwindcss';
+@import 'tailwindcss-primeui';
+
+@import 'primeicons/primeicons.css';
+@import '@fortawesome/fontawesome-free/css/all.css';
+
+@theme {
+  --font-figtree: Figtree, 'sans-serif';
+  --font-mackinak: 'p22-mackinac-pro', 'serif';
+  --tracking-tightest: -0.055em;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

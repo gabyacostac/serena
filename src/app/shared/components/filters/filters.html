@@ -1,0 +1,12 @@
+<div class="flex w-full overflow-x-auto min-w-0 no-scrollbar">
+  <p-selectButton
+    [options]="filterOptions()"
+    [multiple]="true"
+    [allowEmpty]="true"
+    [ngModel]="selectedFilterIds()"
+    (ngModelChange)="onTagSelectionChange($event)"
+    optionValue="id"
+    optionLabel="title"
+    [pt]="filtersPt"
+  />
+</div>

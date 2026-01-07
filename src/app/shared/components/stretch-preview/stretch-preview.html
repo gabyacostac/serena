@@ -1,0 +1,31 @@
+<div class="mb-2 flex items-center gap-3 px-3 py-1 rounded-xl bg-white">
+  <img
+    class="w-20 rounded-xl p-1"
+    [src]="stretch().full_image_url"
+    alt="Imagen de {{ stretch().title }}"
+  />
+  <div class="flex flex-col min-[400px]:flex-row justify-between grow gap-2">
+    <h3 class="grow">{{ stretch().title }}</h3>
+    <div class="flex gap-2">
+      @if (duration()) {
+        <p-tag severity="success" icon="pi pi-clock" [rounded]="true" class="h-fit"> {{ duration() }}s </p-tag>
+      } @else {
+        <p-button
+          icon="pi pi-plus"
+          severity="secondary"
+          [rounded]="true"
+          (click)="onAddStretch()"
+          size="small"
+        />
+      }
+
+      <p-button
+        icon="pi pi-info-circle"
+        severity="secondary"
+        [rounded]="true"
+        (click)="showStepsDialog()"
+        size="small"
+      />
+    </div>
+  </div>
+</div>

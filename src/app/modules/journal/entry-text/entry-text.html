@@ -1,0 +1,36 @@
+<div class="m-auto w-full md:w-3/4 lg:w-1/2 flex flex-col gap-8 justify-center h-full">
+  <div class="flex flex-col text-center gap-2">
+    <img src="images/logo.svg" alt="logo" class="mx-auto mb-4" />
+    <h1 class="text-2xl">Este momento es <span class="text-teal-700 italic">para ti</span></h1>
+    <p>¿Qué quieres escribir hoy?</p>
+  </div>
+  <form [formGroup]="form" class="flex flex-col gap-4 justify-between">
+    <textarea
+      pTextarea
+      formControlName="text"
+      [rows]="5"
+      [autoResize]="true"
+      class="w-full h-full"
+      placeholder="Escribe aquí..."
+    ></textarea>
+
+    <div class="flex gap-2 justify-center">
+      <p-button
+        label="Cancelar"
+        severity="secondary"
+        (click)="cancel()"
+        [disabled]="isLoading"
+        [rounded]="true"
+        [size]="'small'"
+      />
+      <p-button
+        label="Guardar"
+        (click)="save()"
+        [loading]="isLoading"
+        [disabled]="form.invalid || isLoading"
+        [rounded]="true"
+        [size]="'small'"
+      />
+    </div>
+  </form>
+</div>

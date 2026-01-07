@@ -1,0 +1,56 @@
+@let _user = user();
+@if (_user) {
+  <section class="flex h-full w-full">
+    <div class="flex flex-col gap-4 p-8 items-center justify-between m-auto bg-zinc-100 rounded-xl">
+      <p-avatar
+        [label]="_user.user_metadata['displayName']?.charAt(0).toUpperCase() || 'U'"
+        class="mb-4"
+        size="xlarge"
+        shape="circle"
+      />
+      <div class="flex flex-col">
+        <div class="flex gap-2 items-center mb-2">
+          @if (editMode) {
+            <input
+              pInputText
+              type="text"
+              placeholder="Nombre"
+              [(ngModel)]="newDisplayName"
+              id="newDisplayName"
+              maxlength="20"
+            />
+            <p-button
+              icon="pi pi-save"
+              size="small"
+              [rounded]="true"
+              (click)="onUpdateDisplayName()"
+            />
+          } @else {
+            <p class="text-3xl">{{ displayName() }}</p>
+            <p-button
+              icon="pi pi-pencil"
+              size="small"
+              [rounded]="true"
+              severity="secondary"
+              [outlined]="true"
+              (click)="toggleEditMode()"
+            />
+          }
+        </div>
+        <p class="">{{ _user.email }}</p>
+
+        <div class="flex gap-2 mt-20">
+          <p-button
+            icon="pi pi-sign-out"
+            label="Cerrar sesión"
+            (click)="signOut($event)"
+            [rounded]="true"
+            [outlined]="true"
+            severity="secondary"
+            size="small"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+}

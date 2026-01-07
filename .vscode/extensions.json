@@ -1,0 +1,14 @@
+{
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=827846
+  "recommendations": [
+    "angular.ng-template",
+    "sitoi.ai-commit",
+    "prettier.prettier-vscode",
+    "johnpapa.angular2",
+    "dbaeumer.vscode-eslint",
+    "pkief.material-icon-theme",
+    "usernamehw.errorlens",
+    "yoavbls.pretty-ts-errors",
+    "bradlc.vscode-tailwindcss"
+  ]
+}

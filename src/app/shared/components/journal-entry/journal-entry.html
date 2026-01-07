@@ -1,0 +1,75 @@
+<div class="flex gap-4 p-4 mb-2 rounded-xl bg-zinc-100 w-full">
+  <div class="flex flex-col justify-center gap-2 w-full">
+    <div class="flex justify-between">
+      <p class="text-3xl opacity-50">{{ entry().session?.title }}</p>
+      <div class="flex justify-end gap-2">
+        <p-button
+          icon="pi pi-trash"
+          [size]="'small'"
+          [rounded]="true"
+          [outlined]="true"
+          (click)="deleteEntry.emit(entry().id!)"
+        />
+
+        @if (entry().session) {
+          <p-button
+            icon="pi pi-arrow-up-right-and-arrow-down-left-from-center"
+            [size]="'small'"
+            [rounded]="true"
+            [outlined]="true"
+            (click)="navigateToSession.emit(entry().session!.id!)"
+          />
+        }
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <p-tag
+        [value]="getSessionDurationMinutes() + ' min'"
+        icon="pi pi-clock"
+        class="w-max"
+      ></p-tag>
+      @if (entry().created_at) {
+        <p-tag [value]="(entry().created_at | date: 'dd/MM/yyyy')!" [severity]="'info'"></p-tag>
+        <p-tag [value]="(entry().created_at | date: 'HH:mm')!" [severity]="'info'"></p-tag>
+      }
+      @if (entry().mood) {
+        <p-tag
+          [icon]="'fa-regular ' + getMoodIcon(entry().mood)"
+          [rounded]="true"
+          severity="warn"
+          style="gap: 0;"
+        ></p-tag>
+      }
+    </div>
+    @if (entry().text) {
+      <div class="text-sm bg-white p-2 rounded-xl w-full flex justify-between items-start gap-2">
+        <p class="pt-2">{{ entry().text }}</p>
+        <div class="flex gap-2">
+          <p-button
+            icon="pi pi-pencil"
+            [size]="'small'"
+            [rounded]="true"
+            [outlined]="true"
+            (click)="openEditDialog.emit(entry())"
+          />
+          <p-button
+            icon="pi pi-times"
+            [size]="'small'"
+            [rounded]="true"
+            [outlined]="true"
+            (click)="deleteEntryText.emit(entry().id!)"
+          />
+        </div>
+      </div>
+    } @else {
+      <p-button
+        [outlined]="true"
+        [rounded]="true"
+        [size]="'small'"
+        [icon]="'pi pi-pencil'"
+        [label]="'Escribir entrada'"
+        (click)="openEditDialog.emit(entry())"
+      />
+    }
+  </div>
+</div>

@@ -1,0 +1,216 @@
+<p-stepper [(value)]="stepSelected" class="h-full flex flex-col" [linear]="false">
+  <p-step-panels class="min-h-0 p-0! flex-1">
+    <p-step-panel [value]="1" class="flex-col h-full" [class.flex]="stepSelected() === 1">
+      <ng-template #content let-activateCallback="activateCallback">
+        <nav class="flex justify-between pt-1 pb-3">
+          <h2 class="text-xl text-primary-950">Elige tus estiramentos</h2>
+
+          <section class="flex gap-3">
+            <p-button
+              [label]="isMobile() ? '' : 'Descartar'"
+              icon="pi pi-times"
+              iconPos="right"
+              [rounded]="true"
+              severity="secondary"
+              size="small"
+              (click)="confirmCancelBuilder($event)"
+            />
+            <p-button
+              [label]="isMobile() ? '' : 'Continuar'"
+              [rounded]="true"
+              icon="pi pi-chevron-right"
+              iconPos="right"
+              size="small"
+              (click)="activateCallback(2)"
+              [disabled]="selectedSessionStretches().length === 0"
+            />
+          </section>
+        </nav>
+
+        <div class="flex flex-col md:flex-row h-full gap-5 pb-4 md:pb-13">
+          <p-scrollpanel
+            class="w-full md:w-1/2 p-3 bg-zinc-100 rounded-xl"
+            [pt]="{
+              root: {
+                class: 'h-1/2 md:h-full',
+              },
+            }"
+          >
+            @for (stretch of availableStretches(); track stretch.id) {
+              <app-stretch-preview
+                [stretchData]="stretch"
+                (addStretch)="addStretch($event)"
+              ></app-stretch-preview>
+            } @empty {
+              @for (item of [].constructor(10); track $index) {
+                <div class="flex mb-3">
+                  <p-skeleton shape="circle" size="4rem" class="mr-2" />
+                  <div class="self-center" style="flex: 1">
+                    <p-skeleton width="100%" class="mb-2" />
+                    <p-skeleton width="75%" />
+                  </div>
+                </div>
+              }
+            }
+          </p-scrollpanel>
+
+          <p-scrollpanel
+            class="w-full md:w-1/2 p-3 rounded-xl"
+            cdkDropList
+            (cdkDropListDropped)="drop($event)"
+            [pt]="{
+              root: {
+                class: 'h-1/2 md:h-full pb-13 md:pb-0',
+              },
+            }"
+          >
+            <div class="m-2">Estiramientos seleccionados:</div>
+
+            @for (sessionStretch of selectedSessionStretches(); track $index) {
+              <div
+                cdkDrag
+                class="mb-2 flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-100 cursor-move"
+              >
+                <i class="pi pi-sort"></i>
+                <img
+                  class="w-15 md:w-20 rounded-xl p-1"
+                  src="{{ sessionStretch.stretch.full_image_url }}"
+                  alt="Imagen de {{ sessionStretch.stretch.title }}"
+                />
+                <div class="flex flex-col xl:flex-row w-full grow">
+                  <h3 class="w-full mb-2">{{ sessionStretch.stretch.title }}</h3>
+
+                  <div class="flex gap-2">
+                    <p-inputnumber
+                      [showButtons]="true"
+                      [step]="5"
+                      mode="decimal"
+                      [ngModel]="sessionStretch.duration"
+                      (ngModelChange)="onDurationChange($index, $event)"
+                      [min]="5"
+                      [max]="120"
+                      size="small"
+                      fluid
+                      [suffix]="'s'"
+                    />
+
+                    <p-button
+                      (click)="removeStretch($index)"
+                      icon="pi pi-times"
+                      severity="secondary"
+                      [rounded]="true"
+                      size="small"
+                    />
+                  </div>
+                </div>
+              </div>
+            } @empty {
+              <div class="m-2">Pulsa el '+' para añadir estiramientos a tu sesión.</div>
+            }
+          </p-scrollpanel>
+        </div>
+      </ng-template>
+    </p-step-panel>
+
+    <p-step-panel
+      [value]="2"
+      class="flex-col h-full"
+      [class.flex]="stepSelected() === 2"
+      [pt]="stepSelected() === 2 ? step2PT : null"
+    >
+      <ng-template #content let-activateCallback="activateCallback">
+        <nav class="flex justify-between pt-1 pb-3">
+          <p-button
+            icon="pi pi-chevron-left"
+            size="small"
+            [rounded]="true"
+            (click)="activateCallback(1)"
+            severity="primary"
+          />
+          <section class="flex gap-3">
+            <p-button
+              iconPos="right"
+              icon="pi pi-times"
+              size="small"
+              [rounded]="true"
+              severity="secondary"
+              (click)="confirmCancelBuilder($event)"
+            />
+            <p-button
+              label="Guardar"
+              iconPos="right"
+              icon="pi pi-bookmark"
+              size="small"
+              [rounded]="true"
+              severity="primary"
+              (click)="saveSession()"
+              [disabled]="sessionConfigForm.invalid || isSaving()"
+            />
+          </section>
+        </nav>
+
+        <div class="flex flex-col md:flex-row h-full gap-5 pb-4 md:pb-13">
+          <p-scrollpanel
+            class="w-full md:w-1/2 p-3 bg-zinc-100 rounded-xl"
+            [pt]="{
+              root: {
+                class: 'h-1/2 md:h-full',
+              },
+            }"
+          >
+            @for (sessionStretch of selectedSessionStretches(); track $index) {
+              <app-stretch-preview [stretchData]="sessionStretch"></app-stretch-preview>
+            } @empty {
+              <div>No hay estiramientos seleccionados para esta sesión.</div>
+            }
+          </p-scrollpanel>
+
+          <p-scrollpanel
+            class="w-full md:w-1/2 p-3 rounded-xl"
+            [pt]="{
+              root: {
+                class: 'h-1/2 md:h-full pb-13 md:pb-0',
+              },
+            }"
+          >
+            <div class="mb-2 flex justify-between">
+              <h2 class="text-2xl">Detalles</h2>
+            </div>
+
+            <form [formGroup]="sessionConfigForm" class="flex flex-col justify-between">
+              <div class="flex justify-between border-b border-zinc-200 p-3">
+                <p-iftalabel class="w-full">
+                  <input
+                    pInputText
+                    id="title"
+                    formControlName="title"
+                    autocomplete="off"
+                    fluid="true"
+                  />
+                  <label for="title">Título de sesión</label>
+                </p-iftalabel>
+                <div class="flex justify-end gap-1 flex-wrap"></div>
+              </div>
+              <div class="flex justify-between max-w-full w-full border-b border-zinc-200 p-3">
+                <p>Duración del descanso</p>
+                <p-inputnumber
+                  formControlName="rest_duration"
+                  [showButtons]="true"
+                  inputId="rest_duration"
+                  spinnerMode="horizontal"
+                  [step]="5"
+                  mode="decimal"
+                  [min]="0"
+                  [max]="120"
+                  [size]="'small'"
+                  [suffix]="'s'"
+                  fluid
+                />
+              </div>
+            </form>
+          </p-scrollpanel>
+        </div>
+      </ng-template>
+    </p-step-panel>
+  </p-step-panels>
+</p-stepper>

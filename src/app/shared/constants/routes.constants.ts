@@ -1,0 +1,17 @@
+export const RoutePaths = {
+  home: 'home',
+  library: 'library',
+  sessions: 'sessions',
+  public: 'public',
+  mySessions: 'my-sessions',
+  favourites: 'favourites',
+  stretches: 'stretches',
+  journal: 'journal',
+  profile: 'profile',
+  auth: 'auth',
+  login: 'login',
+  register: 'register',
+  player: 'player',
+  builder: 'builder',
+  loader: 'loader',
+};

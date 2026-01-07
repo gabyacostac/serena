@@ -1,0 +1,7 @@
+{
+  "bracketSameLine": true,
+  "printWidth": 200,
+  "singleQuote": true,
+  "proseWrap": "preserve",
+  "singleAttributePerLine": false
+}

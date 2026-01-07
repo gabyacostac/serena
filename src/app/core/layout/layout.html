@@ -1,0 +1,199 @@
+<section class="h-dvh flex p-5 lg:gap-5 w-full">
+  @if (!isMobile() && !isTablet()) {
+    <!-- Desktop Menu -->
+    <aside
+      [class]="
+        'h-full shrink-0 rounded-xl bg-zinc-100 hidden lg:flex flex-col justify-between p-3 duration-300 ' +
+        (isMenuCollapsed() ? 'w-20' : 'w-48')
+      "
+    >
+      <header>
+        @if (isMenuCollapsed()) {
+          <a routerLink="/"
+            ><img
+              class="m-auto mt-3 mb-3 px-2 transition duration-300 hover:rotate-180"
+              src="images/logo.svg"
+              alt="logo"
+          /></a>
+        } @else {
+          <a routerLink="/"
+            ><img class="m-auto mt-3 mb-12" src="images/wordmark.svg" alt="logo"
+          /></a>
+        }
+
+        <p-menu
+          [model]="menuItems()"
+          styleClass="min-w-0! bg-zinc-100! border-none! flex justify-center"
+        >
+          <ng-template #item let-item>
+            <a
+              [routerLink]="item.routerLink"
+              routerLinkActive="bg-zinc-200"
+              class="p-menu-item-link rounded-xl gap-0!"
+            >
+              <span class="p-menu-item-icon" [class]="item.icon"></span>
+              <span class="p-menu-item-label" [class]="isMenuCollapsed() ? '' : 'ml-2'">{{
+                item.label
+              }}</span>
+            </a>
+          </ng-template>
+        </p-menu>
+      </header>
+
+      <footer>
+        <p-menu
+          [model]="userMenuItems()"
+          styleClass="min-w-0! bg-zinc-100! border-none! flex justify-center"
+        >
+          <ng-template #item let-item>
+            <a
+              [routerLink]="item.routerLink"
+              routerLinkActive="bg-stone-200"
+              class="p-menu-item-link gap-0!"
+            >
+              <span class="p-menu-item-icon" [class]="item.icon"></span>
+              <span class="p-menu-item-label" [class]="isMenuCollapsed() ? '' : 'ml-2'">{{
+                item.label
+              }}</span>
+            </a>
+          </ng-template>
+        </p-menu>
+      </footer>
+    </aside>
+  } @else {
+    <!-- Mobile and Tablet Menu -->
+    <p-drawer
+      [(visible)]="isDrawerOpen"
+      class="bg-zinc-100"
+      [pt]="{
+        root: {
+          class: 'w-64!',
+        },
+      }"
+    >
+      <ng-template #header>
+        <a routerLink="/"><img class="m-auto" src="images/wordmark.svg" alt="logo" /></a>
+      </ng-template>
+      <div class="flex flex-col gap-2 mt-12">
+        @for (item of drawerMenuItems(); track $index) {
+          @if (item.visible) {
+            <p-button
+              [label]="item.label"
+              [icon]="item.icon"
+              [rounded]="true"
+              severity="secondary"
+              (click)="toggleDrawerOpen()"
+              fluid
+              [routerLink]="item.routerLink"
+              [pt]="{
+                root: {
+                  class: 'rounded-2xl! justify-start!',
+                },
+                icon: {
+                  class: 'pl-4!',
+                },
+              }"
+            />
+          }
+        }
+      </div>
+
+      <ng-template #footer>
+        <div class="flex flex-col gap-2">
+          @for (item of drawerUserMenuItems(); track $index) {
+            @if (item.visible) {
+              <p-button
+                [label]="item.label"
+                [icon]="item.icon"
+                [rounded]="true"
+                severity="secondary"
+                fluid
+                (click)="item['logOutButton'] ? logout($event) : toggleDrawerOpen()"
+                [routerLink]="item.routerLink"
+                [pt]="{
+                  root: {
+                    class: 'rounded-2xl! justify-start!',
+                  },
+                  icon: {
+                    class: 'pl-4!',
+                  },
+                }"
+              />
+            }
+          }
+        </div>
+      </ng-template>
+    </p-drawer>
+  }
+
+  <main class="min-w-0 flex flex-col gap-5 w-full">
+    <nav class="flex justify-between">
+      <section class="flex items-center min-w-0">
+        <p-button
+          [icon]="'pi pi-bars'"
+          [rounded]="true"
+          severity="secondary"
+          (click)="!isMobile() && !isTablet() ? toggleMenuCollapsed() : toggleDrawerOpen()"
+        />
+
+        @if (breadcrumbItems().length && !isMobile() && !isTablet()) {
+          <p-breadcrumb [model]="breadcrumbItems()" [home]="home" class="min-w-0">
+            <ng-template #item let-item>
+              <a
+                class="cursor-pointer text-3xl flex items-center gap-2"
+                [class]="item.styleClass ?? 'text-teal-950'"
+                [routerLink]="item.routerLink"
+              >
+                @if (item.icon) {
+                  <i style="font-size: 1.3rem" [class]="item.icon"></i>
+                }
+                <span class="truncate">{{ item.label }}</span>
+              </a>
+            </ng-template>
+          </p-breadcrumb>
+        } @else if (breadcrumbItems().length) {
+          <div class="flex gap-2 items-center min-w-0 w-full">
+            <p-button
+              [icon]="'pi pi-angle-left'"
+              [rounded]="true"
+              severity="secondary"
+              size="small"
+              class="pl-2"
+              (click)="goBack()"
+            />
+            <span class="truncate text-xl md:text-2xl text-teal-900">{{ sectionTitle() }}</span>
+          </div>
+        }
+      </section>
+
+      <section>
+        @if (isLibraryRoute() && !isDetailRoute()) {
+          <p-button icon="pi pi-plus" [rounded]="true" [routerLink]="RoutePaths.builder" />
+        } @else {
+          @if (isPlayerRoute()) {
+            <div class="flex gap-2">
+              <p-button
+                [icon]="isSoundEnabled() ? 'pi pi-volume-up' : 'pi pi-volume-off'"
+                [rounded]="true"
+                [outlined]="true"
+                [severity]="isSoundEnabled() ? 'secondary' : 'danger'"
+                (click)="toggleSound()"
+              />
+
+              <p-button
+                icon="pi pi-times"
+                [rounded]="true"
+                [severity]="'secondary'"
+                (click)="confirmCancelPlayer($event)"
+              />
+            </div>
+          }
+        }
+      </section>
+    </nav>
+
+    <section class="grow min-h-0">
+      <router-outlet />
+    </section>
+  </main>
+</section>

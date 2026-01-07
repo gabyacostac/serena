@@ -1,0 +1,9 @@
+<section class="h-full overflow-hidden">
+  <app-filters
+    [filterOptions]="tagOptions()"
+    [selectedFilterIds]="selectedTagIds()"
+    (selectedTagIdsChange)="selectedTagIds.set($event)"
+  />
+
+  <app-sessions-list [sessions]="filteredPublicSessions()" [isLoading]="isLoading()" />
+</section>

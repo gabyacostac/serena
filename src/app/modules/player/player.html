@@ -1,0 +1,164 @@
+<main class="flex flex-col gap-4 w-full h-full max-h-screen overflow-hidden">
+  @if (!hasStretches()) {
+    <p class="text-center my-auto text-sm text-surface-500">No hay estiramientos en esta sesión.</p>
+  } @else {
+    <!-- Zona principal: imagen grande + columna derecha -->
+    <section class="flex flex-col lg:flex-row gap-4 justify-between grow pb-0 min-h-0">
+      <!-- Columna izquierda: imagen + nombre + progreso -->
+      <section class="flex flex-col flex-1 h-1/2 lg:h-full">
+        <!-- Imagen estiramiento / descanso -->
+        <figure
+          class="flex flex-1 items-center justify-center bg-zinc-50 rounded-xl px-8 py-6 min-h-0"
+        >
+          @if (isRestPhase()) {
+            <img
+              src="images/balancing_stones.svg"
+              alt="Descanso"
+              class="max-h-full max-w-full object-contain rounded-xl"
+            />
+          } @else {
+            <img
+              [src]="currentStretch()?.stretch?.full_image_url"
+              [alt]="currentStretch()?.stretch?.title || ''"
+              class="max-h-full max-w-full object-contain rounded-xl"
+            />
+          }
+        </figure>
+
+        <!-- Nombre del estiramiento -->
+        <header class="mt-6 flex justify-between items-start">
+          <div class="flex items-start md:items-center gap-3">
+            @if (!isRestPhase()) {
+              <p-badge
+                value="{{ currentStretch()?.position! }}"
+                badgeSize="large"
+                [severity]="'secondary'"
+              />
+            }
+            <h2 class="text-lg md:text-3xl font-semibold text-teal-800">
+              @if (isRestPhase()) {
+                Descanso
+              } @else {
+                {{ currentStretch()?.stretch?.title }}
+              }
+            </h2>
+          </div>
+
+          @if (!isRestPhase()) {
+            <p-button
+              icon="pi pi-info-circle"
+              [rounded]="true"
+              [text]="true"
+              ariaLabel="Información del estiramiento"
+              (click)="showStepsDialog()"
+            />
+          }
+        </header>
+
+        <!-- Barra progreso -->
+        <div class="mt-2 lg:mt-4">
+          <p-progressBar
+            class="w-full"
+            [value]="totalProgress()"
+            [showValue]="false"
+          ></p-progressBar>
+        </div>
+      </section>
+
+      <!-- Columna derecha: siguiente + temporizador -->
+      <aside
+        class="flex lg:flex-col justify-between w-full lg:w-80 lg:max-w-2xs bg-zinc-50 rounded-xl p-4"
+      >
+        <!-- Siguiente -->
+        @if (stretches().length > 1) {
+          <section>
+            @let stretch1 = stretches()[(currentIndex() + 1) % stretches().length];
+            @if (stretch1) {
+              <span class="text-xs font-medium text-surface-500 mb-3">Siguiente</span>
+              <section class="flex flex-col gap-2 p-4 bg-white rounded-xl border border-zinc-100">
+                <article class="flex flex-col items-center">
+                  <img
+                    [src]="stretch1.stretch.full_image_url"
+                    [alt]="stretch1.stretch.title"
+                    class="h-full object-contain rounded-lg"
+                  />
+                </article>
+              </section>
+
+              <h3 class="text-sm font-medium text-teal-700 w-full">
+                {{ stretch1.stretch.title }}
+              </h3>
+            }
+          </section>
+        }
+
+        <!-- Temporizador y controles -->
+        <section class="flex md:max-lg:flex-row flex-col items-center lg:p-4">
+          <div class="relative w-full flex items-center justify-center md:max-lg:order-2">
+            <p-knob
+              [ngModel]="knobValue()"
+              [min]="0"
+              [max]="100"
+              [readonly]="true"
+              [strokeWidth]="3"
+              [size]="isMobile() || isTablet() ? 160 : 260"
+              [showValue]="false"
+              class="p-0"
+              [valueColor]="knobColor()"
+            ></p-knob>
+
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class=" text-3xl lg:text-6xl text-teal-700">
+                {{ formatTime(timeLeft()) }}
+              </span>
+            </div>
+          </div>
+
+          <nav
+            class="w-full flex items-center justify-center gap-2 ml-2 md:max-lg:order-1"
+            aria-label="Controles de reproducción de la sesión"
+          >
+            <!-- Prev -->
+            <p-button
+              icon="pi pi-angle-double-left"
+              [rounded]="true"
+              [text]="true"
+              [disabled]="isFirst()"
+              (click)="prev()"
+            />
+
+            <!-- Play -->
+            <p-button
+              [icon]="playerButtonIcon()"
+              [rounded]="true"
+              [text]="false"
+              [severity]="isPlaying() ? 'secondary' : undefined"
+              (click)="isSessionCompleted() ? replay() : togglePlay()"
+              [pt]="{
+                root: {
+                  class: 'flex items-center justify-center',
+                  style: {
+                    width: '4.5rem',
+                    height: '4.5rem',
+                  },
+                },
+                icon: {
+                  style: { fontSize: '2.1rem' },
+                },
+              }"
+            />
+
+            <!-- Next -->
+            <p-button
+              icon="pi pi-angle-double-right"
+              [rounded]="true"
+              [text]="true"
+              [disabled]="isLast()"
+              (click)="next()"
+            />
+          </nav>
+        </section>
+      </aside>
+    </section>
+  }
+</main>
